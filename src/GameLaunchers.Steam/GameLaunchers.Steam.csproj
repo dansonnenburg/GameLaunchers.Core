@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <LangVersion>latest</LangVersion>
+    <!-- Registry + kernel32 P/Invoke: this reads the Windows Steam client. Compiles on
+         net8.0 like steam-cli (same TFM); APIs throw off-Windows, which never happens here. -->
+    <SupportedOSPlatform>windows</SupportedOSPlatform>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTrimmable>true</IsTrimmable>
+    <!-- net8.0 (not net8.0-windows) so the net8.0 CLIs can reference it; the code only runs
+         on Windows (registry/kernel32), so the windows-only API analyzer is moot here. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GameLaunchers.Abstractions\GameLaunchers.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>
