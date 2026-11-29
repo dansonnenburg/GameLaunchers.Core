@@ -235,7 +235,7 @@ public static class GameDetection
     }
 
     /// <summary>Find the registry UninstallString for an EA game by display name (for `uninstall`).</summary>
-    internal static string? FindUninstallString(string displayName)
+    public static string? FindUninstallString(string displayName)
     {
         var hives = new (RegistryKey root, string sub)[]
         {
@@ -262,7 +262,7 @@ public static class GameDetection
 
     // ----- helpers ----------------------------------------------------------
 
-    internal static long DirectorySize(string path)
+    public static long DirectorySize(string path)
     {
         try
         {
